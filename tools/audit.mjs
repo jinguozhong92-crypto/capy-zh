@@ -5,6 +5,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { scan, decode } from "./lexer.mjs";
 import { loadDict, textPosition } from "./apply.mjs";
+import { fileURLToPath } from "node:url";
+const here = path.dirname(fileURLToPath(import.meta.url)); // node 18 没有 import.meta.dirname
 
 const argv = process.argv.slice(2);
 const val = (f, d) => {
@@ -14,8 +16,8 @@ const val = (f, d) => {
 const root =
   val("--renderer") ||
   path.join(process.env.LOCALAPPDATA || "", "Programs", "Capy", "resources", "renderer");
-const dict = loadDict(val("--dict") || path.resolve(import.meta.dirname, "..", "dict"));
-const outFile = val("--out") || path.resolve(import.meta.dirname, "..", "work", "audit.txt");
+const dict = loadDict(val("--dict") || path.resolve(here, "..", "dict"));
+const outFile = val("--out") || path.resolve(here, "..", "work", "audit.txt");
 
 function walk(dir, acc = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {

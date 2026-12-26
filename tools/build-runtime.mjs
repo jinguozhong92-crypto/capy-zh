@@ -4,6 +4,8 @@
 // 说明: 只改词典 → 重跑本脚本 → 重启 Capy 即可，不需要重打包 app.asar。
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+const here = path.dirname(fileURLToPath(import.meta.url)); // node 18 没有 import.meta.dirname
 
 const args = process.argv.slice(2);
 const val = (f, d) => {
@@ -44,7 +46,7 @@ for (const f of fs.readdirSync(dictDir).sort()) {
 const rulesFile = path.join(dictDir, "rules.json");
 const rules = fs.existsSync(rulesFile) ? JSON.parse(fs.readFileSync(rulesFile, "utf8")) : [];
 
-const tplPath = path.resolve(path.join(import.meta.dirname, "runtime-template.js"));
+const tplPath = path.resolve(path.join(here, "runtime-template.js"));
 const tpl = fs.readFileSync(tplPath, "utf8");
 const code = tpl
   .replace("/*__DICT__*/ {}", () => JSON.stringify(merged))

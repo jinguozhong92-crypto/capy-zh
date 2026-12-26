@@ -13,8 +13,10 @@
  */
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
+const here = path.dirname(fileURLToPath(import.meta.url)); // node 18 没有 import.meta.dirname
 
-const root = path.resolve(import.meta.dirname, "..");
+const root = path.resolve(here, "..");
 const argv = process.argv.slice(2);
 const val = (name, def) => {
   const i = argv.indexOf("--" + name);

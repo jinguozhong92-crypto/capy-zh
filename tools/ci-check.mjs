@@ -11,8 +11,10 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+const here = path.dirname(fileURLToPath(import.meta.url)); // node 18 没有 import.meta.dirname
 
-const root = path.resolve(import.meta.dirname, "..");
+const root = path.resolve(here, "..");
 const errors = [];
 const warns = [];
 const info = [];

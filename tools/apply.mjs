@@ -7,6 +7,8 @@ import os from "node:os";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { scan, decode } from "./lexer.mjs";
+import { fileURLToPath } from "node:url";
+const here = path.dirname(fileURLToPath(import.meta.url)); // node 18 没有 import.meta.dirname
 
 const SKIP_PROPS = new Set([
   "op", "prop", "tag",
@@ -201,7 +203,7 @@ function main(argv) {
     console.error(`找不到 renderer 目录：${root}`);
     return 2;
   }
-  const dictDir = withValue("--dict") || path.resolve(import.meta.dirname, "..", "dict");
+  const dictDir = withValue("--dict") || path.resolve(here, "..", "dict");
   const dict = loadDict(dictDir);
   const entries = Object.keys(dict).length;
 
@@ -280,7 +282,7 @@ function main(argv) {
       }
     }
     const list = [...seen.entries()].sort((a, b) => b[1] - a[1]);
-    const out = path.resolve(import.meta.dirname, "..", "work", "coverage.txt");
+    const out = path.resolve(here, "..", "work", "coverage.txt");
     fs.mkdirSync(path.dirname(out), { recursive: true });
     fs.writeFileSync(out, list.map(([t, n]) => `${n}\t${t}`).join("\n"), "utf8");
     console.log(`字典未覆盖的候选文案 ${list.length} 条 → ${out}`);
