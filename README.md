@@ -68,10 +68,10 @@ powershell -ExecutionPolicy Bypass -File .\verify.ps1
 期望输出类似：
 
 ```
-app.asar  5137244 bytes  hook=yes
-assets    248/1047 个 js 含中文
-zh-runtime.js  61.9 KB
-词典   1176 条
+asar   5137244 bytes  hook=yes
+assets 248/1047 个 js 含中文
+zh-runtime.js  62 KB
+词典   1175 条
 状态：补丁已生效（0.14.0.0）
 ```
 

@@ -92,7 +92,7 @@ if (Test-Path "dict") {
       foreach ($p in $obj.PSObject.Properties) {
         if ($p.Name.StartsWith("__")) { continue }
         if ($p.Value -isnot [string]) { continue }
-        if ($p.Value -eq $p.Name) { continue }
+        if ($p.Value -ceq $p.Name) { continue }   # -ceq：区分大小写，否则 GitHub actions 会被误判成占位
         $merged[$p.Name] = $p.Value
       }
     } catch {

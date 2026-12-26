@@ -174,11 +174,26 @@ for (const d of docs) {
 
 /* ---------- 5. 不该入库的东西 ---------- */
 const forbidden = ["work", "dev", "output", "node_modules"];
-for (const d of forbidden) {
-  const full = path.join(root, d);
-  if (!fs.existsSync(full)) continue;
-  const tracked = execFileSync("git", ["ls-files", "--", d], { cwd: root, encoding: "utf8" }).trim();
-  if (tracked) err(`${d}/ 被提交进仓库了（应写在 .gitignore）: ${tracked.split("\n")[0]}`);
+const inRepo = (() => {
+  try {
+    return execFileSync("git", ["rev-parse", "--is-inside-work-tree"], {
+      cwd: root,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim() === "true";
+  } catch {
+    return false;
+  }
+})();
+if (!inRepo) {
+  info.push("不在 git 仓库内，跳过「不该入库」检查（解压 zip 或克隆外的目录属正常）");
+} else {
+  for (const d of forbidden) {
+    const full = path.join(root, d);
+    if (!fs.existsSync(full)) continue;
+    const tracked = execFileSync("git", ["ls-files", "--", d], { cwd: root, encoding: "utf8" }).trim();
+    if (tracked) err(`${d}/ 被提交进仓库了（应写在 .gitignore）: ${tracked.split("\n")[0]}`);
+  }
 }
 
 /* ---------- 汇总 ---------- */
