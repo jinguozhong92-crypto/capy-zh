@@ -1,0 +1,130 @@
+[
+  [
+    "^Edit shortcut for (.+)$",
+    "编辑「$1」的快捷键"
+  ],
+  [
+    "^Actions for (.+)$",
+    "「$1」的操作"
+  ],
+  [
+    "^Threads from (.+), Slack$",
+    "来自 $1 的线程（Slack）"
+  ],
+  [
+    "^(.+), Slack$",
+    "$1（Slack）"
+  ],
+  [
+    "^Mentioned you, (.+)$",
+    "提到了你（$1）"
+  ],
+  [
+    "^([0-9]+) of ([0-9]+)$",
+    "第 $1 步，共 $2 步"
+  ],
+  [
+    "^([0-9]+) messages?$",
+    "$1 条消息"
+  ],
+  [
+    "^([0-9]+) queued$",
+    "$1 条排队"
+  ],
+  [
+    "^([0-9]+) more to unlock$",
+    "还需 $1 个解锁"
+  ],
+  [
+    "^Threads from (.+)$",
+    "来自 $1 的线程"
+  ],
+  [
+    "^Open (.+) in the browser$",
+    "在浏览器中打开 $1"
+  ],
+  [
+    "^(.+)'s workspace$",
+    "$1 的工作区"
+  ],
+  [
+    "^(\\d+) more to unlock$",
+    "还需 $1 个解锁"
+  ],
+  [
+    "^(\\d+)h vs last period$",
+    "比上期 $1 小时"
+  ],
+  [
+    "^(\\d+)m vs last period$",
+    "比上期 $1 分钟"
+  ],
+  [
+    "^(\\d+) vs last period$",
+    "比上期 $1"
+  ],
+  [
+    "^(\\d+)% read from cache$",
+    "$1% 来自缓存"
+  ],
+  [
+    "^(\\d+) touches in (\\d+) days$",
+    "$2 天内 $1 次触碰"
+  ],
+  [
+    "^(\\d+)m ago$",
+    "$1 分钟前"
+  ],
+  [
+    "^(\\d+)h ago$",
+    "$1 小时前"
+  ],
+  [
+    "^(\\d+)d ago$",
+    "$1 天前"
+  ],
+  [
+    "^(\\d+)s ago$",
+    "$1 秒前"
+  ],
+  [
+    "^(\\d+) active members?$",
+    "$1 名活跃成员"
+  ],
+  [
+    "^Reviews run on pull requests (.+) authors when the repository and filters allow$",
+    "当仓库和筛选条件允许时，评审会在 $1 发起的拉取请求上运行"
+  ],
+  [
+    "^Filter to (.+)$",
+    "筛选到 $1"
+  ],
+  [
+    "^Email a receipt to (.+) after each payment$",
+    "每次付款后把收据发送到 $1"
+  ],
+  [
+    "^Up to (\\d+) letters before each issue number, blank for the default$",
+    "每个议题编号前最多 $1 个字母，留空则用默认值"
+  ],
+  [
+    "^(\\d+) of (\\d+) GB$",
+    "$1 / $2 GB"
+  ],
+  [
+    "^(\\d+)/(\\d+) (?:tokens|used)$",
+    "$1 / $2"
+  ],
+  [
+    "^(\\d+) touches? in (\\d+) days$",
+    "$1 次触碰 / $2 天"
+  ],
+  [
+    "^touches? in (\\d+) days$",
+    "$1 天内触碰"
+  ],
+  [
+    "^Everyone at (.+)'s? workspace$",
+    "$1 的工作区里的所有人"
+  ]
+]

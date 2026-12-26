@@ -1,0 +1,17 @@
+# 解包产物 / 运行日志 / 逆向工作目录：绝不入库
+work/
+dev/
+output/
+*.log
+
+# 本机临时
+.tmp/
+node_modules/
+*.orig
+*.bak
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

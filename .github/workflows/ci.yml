@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check:
+    name: 静态自检（${{ matrix.node }}）
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["18", "20", "22"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      # 词典 JSON、脚本语法、PowerShell BOM、文档图片引用、误提交的大目录
+      - name: 仓库自检
+        run: node tools/ci-check.mjs
+
+      # 用真实词典跑一遍运行时层构建，确认模板 + 词典能产出一个合法的 zh-runtime.js
+      - name: 构建运行时层
+        run: |
+          node tools/build-runtime.mjs --dict dict --out dist/zh-runtime.js
+          node --check dist/zh-runtime.js
+          node -e "
+            const s = require('fs').readFileSync('dist/zh-runtime.js', 'utf8');
+            const kb = (Buffer.byteLength(s) / 1024).toFixed(1);
+            if (!s.includes('__capyZh')) { console.error('生成的运行时层缺少入口守卫'); process.exit(1); }
+            console.log('zh-runtime.js ' + kb + ' KB，字符数 ' + s.length);
+          "
