@@ -126,5 +126,241 @@
   [
     "^Everyone at (.+)'s? workspace$",
     "$1 的工作区里的所有人"
+  ],
+  [
+    "^By (.+), added (\\d+) times?$",
+    "由 $1 添加，已添加 $2 次"
+  ],
+  [
+    "^By ([A-Za-z0-9][A-Za-z0-9 .&'’+_-]{0,39})$",
+    "作者：$1"
+  ],
+  [
+    "^(.+), listed by Capy$",
+    "$1，由 Capy 收录"
+  ],
+  [
+    "^Made by (.+)$",
+    "制作者：$1"
+  ],
+  [
+    "^Matches (.+) in your projects$",
+    "在你的项目中匹配「$1」"
+  ],
+  [
+    "^Often added with (.+)$",
+    "经常与 $1 一起添加"
+  ],
+  [
+    "^No monitoring plugins yet$",
+    "还没有监控插件"
+  ],
+  [
+    "^No deployment plugins yet$",
+    "还没有部署插件"
+  ],
+  [
+    "^No database plugins yet$",
+    "还没有数据库插件"
+  ],
+  [
+    "^No docs plugins yet$",
+    "还没有文档插件"
+  ],
+  [
+    "^No design plugins yet$",
+    "还没有设计插件"
+  ],
+  [
+    "^No payments plugins yet$",
+    "还没有支付插件"
+  ],
+  [
+    "^No productivity plugins yet$",
+    "还没有效率插件"
+  ],
+  [
+    "^No other plugins yet$",
+    "还没有其他插件"
+  ],
+  [
+    "^No plugins? match that search$",
+    "没有匹配该搜索的插件"
+  ],
+  [
+    "^No skills? match that search$",
+    "没有匹配该搜索的技能"
+  ],
+  [
+    "^No themes? match that search$",
+    "没有匹配该搜索的主题"
+  ],
+  [
+    "^No captains? match that search$",
+    "没有匹配该搜索的队长"
+  ],
+  [
+    "^(\\d+) of (\\d+) skills?$",
+    "已启用 $1 / $2 个技能"
+  ],
+  [
+    "^Carries (\\d+) skills? and (\\d+) files?$",
+    "附带 $1 个技能和 $2 个文件"
+  ],
+  [
+    "^Carries (\\d+) skills?$",
+    "附带 $1 个技能"
+  ],
+  [
+    "^Carries (\\d+) files?$",
+    "附带 $1 个文件"
+  ],
+  [
+    "^(\\d+) remote MCP servers?, run by (.+)$",
+    "$1 个远程 MCP 服务器，由 $2 运行"
+  ],
+  [
+    "^(\\d+) remote MCP servers? on each thread's machine$",
+    "每个线程所在机器上的 $1 个远程 MCP 服务器"
+  ],
+  [
+    "^(\\d+) MCP servers? on each thread's machine$",
+    "每个线程所在机器上的 $1 个 MCP 服务器"
+  ],
+  [
+    "^(\\d+) local MCP servers?$",
+    "$1 个本地 MCP 服务器"
+  ],
+  [
+    "^(\\d+) MCP servers?$",
+    "$1 个 MCP 服务器"
+  ],
+  [
+    "^(\\d+) skills?$",
+    "$1 个技能"
+  ],
+  [
+    "^(\\d+) files?$",
+    "$1 个文件"
+  ],
+  [
+    "^(\\d+) versions?$",
+    "$1 个版本"
+  ],
+  [
+    "^(\\d+) lines?$",
+    "$1 行"
+  ],
+  [
+    "^(\\d+) times$",
+    "已添加 $1 次"
+  ],
+  [
+    "^View (\\d+) more$",
+    "展开其余 $1 项"
+  ],
+  [
+    "^(\\d+) more$",
+    "另外 $1 项"
+  ],
+  [
+    "^(.+), (.+) and (\\d+) more$",
+    "$1、$2 以及另外 $3 项"
+  ],
+  [
+    "^(.+) and (\\d+) more$",
+    "$1 以及另外 $2 项"
+  ],
+  [
+    "^Could not add (.+)$",
+    "无法添加 $1"
+  ],
+  [
+    "^Added ([A-Za-z0-9][\\w .&'’+-]{0,60})$",
+    "已添加 $1"
+  ],
+  [
+    "^Updated ([A-Za-z0-9][\\w .&'’+-]{0,60})$",
+    "已更新 $1"
+  ],
+  [
+    "^(.+) was saved but not applied$",
+    "$1 已保存但未应用"
+  ],
+  [
+    "^(.+) is no longer available, pick another machine$",
+    "$1 已不可用，请选择另一台机器"
+  ],
+  [
+    "^Loading (.+)$",
+    "正在加载 $1"
+  ],
+  [
+    "^Switch on (.+)$",
+    "开启 $1"
+  ],
+  [
+    "^Switch off (.+)$",
+    "关闭 $1"
+  ],
+  [
+    "^Add ([A-Z][\\w .&'’+-]{0,60})$",
+    "添加 $1"
+  ],
+  [
+    "^Update ([A-Z][\\w .&'’+-]{0,60})$",
+    "更新 $1"
+  ],
+  [
+    "^Needs (.+)$",
+    "需要 $1"
+  ],
+  [
+    "^Asks for (.+)$",
+    "请求权限：$1"
+  ],
+  [
+    "^Signs in to (.+) after Install$",
+    "安装后登录 $1"
+  ],
+  [
+    "^Signs in with your (.+) account$",
+    "使用你的 $1 账号登录"
+  ],
+  [
+    "^Each member adds their own (.+) API key$",
+    "每位成员添加自己的 $1 API 密钥"
+  ],
+  [
+    "^Uses the organization's (.+) API key$",
+    "使用组织的 $1 API 密钥"
+  ],
+  [
+    "^Signed in to (.+) once for the organization$",
+    "已为整个组织登录 $1 一次"
+  ],
+  [
+    "^Recommended for (.+)$",
+    "推荐给 $1"
+  ],
+  [
+    "^Set up (.+)$",
+    "设置 $1"
+  ],
+  [
+    "^The automation is created when you install, on or off as set here$",
+    "安装时会自动创建该自动化，并按此处的开关设置启用或关闭"
+  ],
+  [
+    "^Both automations are created when you install, on or off as set here$",
+    "两个自动化都会在安装时创建，并按此处的开关设置启用或关闭"
+  ],
+  [
+    "^All automations are created when you install, on or off as set here$",
+    "所有自动化都会在安装时创建，并按此处的开关设置启用或关闭"
+  ],
+  [
+    "^([0-9]+) automations are created when you install, on or off as set here$",
+    "安装时会创建 $1 个自动化，并按此处的开关设置启用或关闭"
   ]
 ]

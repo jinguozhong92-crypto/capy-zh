@@ -6,8 +6,8 @@
 
 | 来源 | 位置 | 特征 | 只能用哪种手段 |
 | --- | --- | --- | --- |
-| 前端打包进去的英文 | `resources\renderer\assets\*.js` | 与页面结构一起随安装包固化，目录下共 1035 个 js bundle | 静态替换：把字符串字面量换掉 |
-| 服务端 / SSR 下发的文案 | 运行时才出现的 HTML 与属性值 | 侧栏、通用设置里的说明文字在本地包里根本不存在 | 运行时替换：页面渲染后按词典改 DOM |
+| 前端打包进去的英文 | `resources\renderer\assets\*.js` | 与页面结构一起随安装包固化，目录下共 1047 个 js 文件 | 静态替换：把字符串字面量换掉 |
+| 服务端 / SSR 下发的文案 | 运行时才出现的 HTML 与属性值 | 侧栏、通用设置、探索市场的列表与详情在本地包里根本不存在 | 运行时替换：页面渲染后按词典改 DOM |
 
 只做第一层，设置页与侧栏永远是英文；只做第二层，首屏按钮与菜单会闪一下英文再变中文。所以两层都要。
 
@@ -20,15 +20,15 @@
     │                      └─ 改 out\main\main.js：追加一段 hook
     │                      └─ 重新打包回 app.asar（英文原版约 5135203 → 注入后 5137244 bytes，随版本变化）
     ├─ renderer\assets\*.js ─► 先还原英文、再写入中文（命中 248 个文件 / 4860 处）
-    └─ renderer\zh-runtime.js ◄─ 由 dict\*.json 生成（约 61.9 KB）
+    └─ renderer\zh-runtime.js ◄─ 由 dict\*.json 生成（约 671.7 KB）
 
 运行时（每次启动）
   main.js 里那段 hook
     └─ app.on("web-contents-created") → contents.on("dom-ready")
          └─ executeJavaScript(zh-runtime.js)
               ├─ walk(document.body) 全量扫描文本节点与 placeholder/aria-label/title/alt
-              ├─ MutationObserver(childList, subtree, characterData) 跟进 SSR 后续渲染
-              └─ 800 ms / 2500 ms 各补扫一轮（延迟挂载的 <title> 与 tooltip）
+              ├─ MutationObserver(childList, subtree, characterData) 跟进 SSR、异步市场数据与 SPA 改写的 <title>
+              └─ 初次 30 ms 防抖合并 + 800 ms / 2500 ms 补扫（延迟挂载的 <title> 与 tooltip）
 ```
 
 ## 三、为什么运行时层要放在主进程里
@@ -65,7 +65,7 @@ window.__capyZh = 1;
 ```js
 var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, CODE: 1, PRE: 1, TEXTAREA: 1, KBD: 1, SAMP: 1 };
 var SKIP_SELECTOR = '[data-zh-skip], .monaco-editor, .cm-editor, [contenteditable="true"]';
-if (!s || s.length > 400) return null;   // 长文本视为正文，不翻
+if (!s || s.length > 1100) return null;  // 超过上限视为正文，不翻（市场最长技能简介约 1020 字符）
 if (CJK.test(s)) return null;            // 已含中文则不再处理，保证幂等
 ```
 
@@ -115,14 +115,20 @@ function lookup(s) {
 06-ssr-a.json  服务端文案批量 A
 07-ssr-b.json  服务端文案批量 B
 08-common.json 界面临时补词（改词首选，最安全）
-rules.json     带变量的正则模板（31 条）
+08-marketplace.json  探索市场：标签、筛选、排序、搜索、空状态
+09-listings.json     市场卡片：队长、插件、技能、主题的标题与简介
+10-embedded-skills.json  插件详情内嵌技能的名称与说明
+11-preview-variants.json 技能/插件预览的截断、省略号与标点变体
+12-detail-dynamics.json  详情页动态文案：自动化、安装前提、输入项、版本说明
+13-display-titles.json   详情页标题：插件、技能、MCP 条目的通用名、描述性标题与截断变体
+rules.json     带变量的正则模板（91 条）
 ```
 
 格式就是一个扁平对象 `"English": "中文"`，UTF-8 保存。想改任何一条，在自己新建的 json 里重写一次即可，不必去改原文件。
 
 ## 八、为什么 `zh-runtime.js` 单独存在
 
-它是词典的唯一产物：`dict\*.json` → `zh-runtime.js`（约 61.9 KB）→ 被主进程在 `dom-ready` 时执行。把它放在 `renderer\` 而不是塞进 asar 的好处是改词成本极低：
+它是词典的唯一产物：`dict\*.json` → `zh-runtime.js`（约 671.7 KB，3066 条生效词条）→ 被主进程在 `dom-ready` 时执行。把它放在 `renderer\` 而不是塞进 asar 的好处是改词成本极低：
 
 ```text
 改词：编辑 dict\08-common.json → node tools\build-runtime.mjs → 重启 Capy（秒级，不动 asar）

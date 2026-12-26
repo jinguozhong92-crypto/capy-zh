@@ -82,25 +82,17 @@ if (Test-Path $zh) {
 }
 
 # 词典条目（按文件名顺序合并，后者覆盖前者）
+# 交给 Node 按与 build-runtime 相同的区分大小写规则统计：PowerShell 5.1 的 ConvertFrom-Json
+# 会把仅大小写不同的键（如 "A project" / "a project"）误报为重复键。
 $entries = 0
 if (Test-Path "dict") {
-  $merged = [System.Collections.Generic.Dictionary[string,string]]::new([System.StringComparer]::Ordinal)
-  foreach ($f in (Get-ChildItem "dict" -Filter *.json | Sort-Object Name)) {
-    if ($f.Name -eq "rules.json") { continue }
-    try {
-      $obj = Get-Content $f.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
-      foreach ($p in $obj.PSObject.Properties) {
-        if ($p.Name.StartsWith("__")) { continue }
-        if ($p.Value -isnot [string]) { continue }
-        if ($p.Value -ceq $p.Name) { continue }   # -ceq：区分大小写，否则 GitHub actions 会被误判成占位
-        $merged[$p.Name] = $p.Value
-      }
-    } catch {
-      Write-Host ("x 词典解析失败：" + $f.Name) -ForegroundColor Red
-    }
+  $countOut = & node "tools\count-dict.mjs" --dict "dict" 2>$null
+  if ($LASTEXITCODE -eq 0 -and $countOut) {
+    $entries = [int]$countOut
+    Write-Host ("词典   " + $entries + " 条（与构建同规则：区分大小写去重，跳过占位）")
+  } else {
+    Write-Host "x 词典统计失败：请运行 node tools\count-dict.mjs --dict dict 查看原因" -ForegroundColor Red
   }
-  $entries = $merged.Count
-  Write-Host ("词典   " + $entries + " 条（区分大小写去重，含待翻译占位则不算）")
 }
 
 Write-Host ""

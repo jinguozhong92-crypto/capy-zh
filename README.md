@@ -9,8 +9,8 @@
 | 项目 | 说明 |
 |---|---|
 | 支持版本 | Capy **0.14.0.0**（Windows 10/11 x64），唯一实测组合；0.15.x 按 [适配 SOP](docs/upgrade.md) 处理 |
-| 词典规模 | **1378 条词条 + 32 条正则模板**（去重后 1182 个唯一键，其中 7 条待翻译占位） |
-| 覆盖范围 | 前端资源 **248 个文件 / 4860 处** + 服务端下发文案的运行时替换 |
+| 词典规模 | **3284 条词条 + 91 条正则模板**（去重后 3080 个唯一键，其中 3066 条生效、14 条原样保留项不参与替换） |
+| 覆盖范围 | 前端资源 **248 个文件 / 4860 处** + 服务端下发文案与探索市场（插件、MCP 服务器、技能、主题、详情页及 257 个市场条目的页面标题）的运行时替换 |
 | 安装耗时 | 约 **20 秒**（含自动重启 Capy） |
 | 依赖 | Node.js 18+；零 npm 依赖，不需要 `npm install` |
 | 还原 | 备份完整，`uninstall.ps1` 一键回英文 |
@@ -45,7 +45,7 @@ git clone https://github.com/jinguozhong92-crypto/capy-zh.git
 cd capy-zh
 ```
 
-或到 [Releases](../../releases) 下载 `capy-zh-v0.14.0.0-r1.zip`（在 Releases 页面的 Assets 里），解压到任意目录（**路径含空格或中文也没问题**）。
+或到 [Releases](../../releases) 下载 `capy-zh-v0.14.0.0-r2.zip`（在 Releases 页面的 Assets 里），解压到任意目录（**路径含空格或中文也没问题**）。
 
 ### 第 2 步：先体检，再安装
 
@@ -70,8 +70,8 @@ powershell -ExecutionPolicy Bypass -File .\verify.ps1
 ```
 asar   5137244 bytes  hook=yes
 assets 248/1047 个 js 含中文
-zh-runtime.js  62 KB
-词典   1175 条
+zh-runtime.js  671.7 KB
+词典   3066 条（与构建同规则：区分大小写去重，跳过占位）
 状态：补丁已生效（0.14.0.0）
 ```
 
@@ -121,6 +121,12 @@ powershell -ExecutionPolicy Bypass -File .\uninstall.ps1
 | `dict/05-extra.json` | 兜底常用词 |
 | `dict/06-ssr-a.json` / `07-ssr-b.json` | 大块服务端文案（分批） |
 | `dict/08-common.json` | 界面通用词（**自建词条放这里最安全**） |
+| `dict/08-marketplace.json` | 探索市场：分类、筛选、排序、搜索与空状态 |
+| `dict/09-listings.json` | 市场卡片：队长、插件、技能、主题的名称与简介 |
+| `dict/10-embedded-skills.json` | 插件详情页内嵌技能的名称与说明 |
+| `dict/11-preview-variants.json` | 插件/技能预览文案的截断变体与标点变体 |
+| `dict/12-detail-dynamics.json` | 详情页动态文案：自动化、安装前提、输入项、版本说明 |
+| `dict/13-display-titles.json` | 市场详情页标题（257 个插件、技能、MCP 条目的通用名称与描述性标题） |
 | `dict/rules.json` | 带变量的模板，如 `^Edit shortcut for (.+)$` |
 
 词典**按文件名顺序加载，后面的覆盖前面的**。所以想改任何一条，自己新建一个 json 写一条就够，不用动别人的文件。
@@ -159,7 +165,7 @@ Capy 的界面文字有两个来源，所以补丁也必须分两层：
 ```
 ┌─ 第 1 层：前端资源包（静态） ────────────────────────────┐
 │ resources\renderer\assets\*.js                            │
-│ 1035 个 js 里命中 248 个 → 替换写死的英文字面量 4860 处  │
+│ 1047 个 js 里命中 248 个 → 替换写死的英文字面量 4860 处  │
 │ 安装时执行；先 restore 再 apply，重复安装幂等             │
 └───────────────────────────────────────────────────────────┘
 ┌─ 第 2 层：运行时（动态） ────────────────────────────────┐

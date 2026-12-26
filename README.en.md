@@ -15,7 +15,7 @@ Verified on exactly one combination: **Windows 10/11 x64 + Capy 0.14.0.0**.
 ## What you get
 
 - The UI opens in Simplified Chinese, no launcher and no toggle to flip.
-- 1,378 dictionary entries plus 32 regex templates, all plain JSON you can edit.
+- 3,284 dictionary entries plus 91 regex templates, all plain JSON you can edit. Runtime coverage includes Explore marketplace listings, detail pages for plugins, MCP servers, skills, and themes, page titles for all 257 marketplace detail entries, and the account-status and sign-in screens.
 - One-command install (~20 seconds) and one-command full restore to English.
 - No telemetry, no network calls, no background service, no credential access.
 
@@ -40,7 +40,7 @@ Check the result with data, not with your eyes:
 powershell -ExecutionPolicy Bypass -File .\verify.ps1
 ```
 
-Healthy output looks like `asar=5137244`, `hook=yes`, `assets 248/1047`. See `docs/compatibility.md` for the full state table.
+Healthy output looks like `asar=5137244`, `hook=yes`, `assets 248/1047`, `zh-runtime.js 671.7 KB`, and `3066` active dictionary entries. See `docs/compatibility.md` for the full state table.
 
 ## Uninstall
 
@@ -67,6 +67,12 @@ Dictionary files are flat `"English": "中文"` objects in UTF-8, loaded in file
 | `dict\05-extra.json` | fallback common words |
 | `dict\06-ssr-a.json`, `dict\07-ssr-b.json` | batched server strings |
 | `dict\08-common.json` | quick UI fixes (safest place for your own overrides) |
+| `dict\08-marketplace.json` | Explore marketplace tabs, filters, sorting, search, and empty states |
+| `dict\09-listings.json` | marketplace cards for captains, plugins, skills, and themes |
+| `dict\10-embedded-skills.json` | skill names and descriptions embedded in plugin details |
+| `dict\11-preview-variants.json` | truncated and punctuation variants of marketplace previews |
+| `dict\12-detail-dynamics.json` | detail-page automations, prerequisites, setup inputs, and release notes |
+| `dict\13-display-titles.json` | marketplace detail page titles (generic names and descriptive titles across 257 plugin, skill, and MCP entries) |
 | `dict\rules.json` | templated patterns, e.g. `^Edit shortcut for (.+)$` |
 
 Runtime-only strings take effect after regenerating the runtime dictionary (seconds, no asar repack):
@@ -89,8 +95,8 @@ Capy must be started with `--remote-debugging-port=9222`; the script discovers `
 
 Capy's text comes from two places, so the patch has two layers:
 
-1. **Front-end bundles** (`resources\renderer\assets\*.js`, 1035 files scanned, 248 hit, 4860 occurrences): static string replacement. It always restores to English first, then applies Chinese, which keeps repeated installs idempotent.
-2. **Server-rendered text** (sidebar, general settings — not present in the local bundle at all): a small hook injected into the main process entry (`out\main\main.js`) loads `renderer\zh-runtime.js` (about 61.9 KB) on `dom-ready`, walks the DOM, and follows later renders with a `MutationObserver` on `childList`/`subtree`/`characterData`, plus two extra sweeps at 800 ms and 2500 ms for late-mounted `<title>` and tooltips.
+1. **Front-end bundles** (`resources\renderer\assets\*.js`, 1047 files scanned, 248 hit, 4860 occurrences): static string replacement. It always restores to English first, then applies Chinese, which keeps repeated installs idempotent.
+2. **Server-rendered and marketplace text** (sidebar, general settings, Explore listings and detail pages — not present in the local bundle at all): a hook injected into the main process entry (`out\main\main.js`) loads `renderer\zh-runtime.js` (about 671.7 KB) on `dom-ready`, walks the DOM text nodes and attributes, and follows later renders with a `MutationObserver` on `childList`/`subtree`/`characterData`, plus extra sweeps for late-mounted `<title>` and tooltips. It also handles `<title>` changes during marketplace navigation while preserving the ` | Capy` suffix.
 
 Backup layout: `%LOCALAPPDATA%\CapyZh\backup\<version>\app.asar.orig` and per-file originals under `...\<version>\assets\`. Details, flow diagrams and the six install steps: `docs/how-it-works.md`.
 
